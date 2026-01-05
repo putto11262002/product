@@ -1,0 +1,41 @@
+[
+  {
+    "stepNumber": 1,
+    "title": "Navigate to site",
+    "description": "Photographer visits the platform URL and is redirected to sign-in if no valid session exists, or proceeds directly to dashboard if session is valid.",
+    "requirementKeys": ["FR-2"],
+    "failures": [
+      { "type": "unavailable", "behavior": "Sign-in page fails to load → Show 'Service temporarily unavailable' with retry button", "sortOrder": 1 }
+    ]
+  },
+  {
+    "stepNumber": 2,
+    "title": "Authenticate via social login or email",
+    "description": "Photographer selects social login provider (Google/LINE) or enters email for verification code. System validates credentials and creates/resumes session.",
+    "requirementKeys": ["FR-1"],
+    "failures": [
+      { "type": "permission_denied", "behavior": "Authentication fails (invalid credentials, OAuth denial) → Show 'Sign-in failed. Please try again or use a different method.'", "sortOrder": 1 },
+      { "type": "validation_failed", "behavior": "Email format invalid or verification code expired → Show inline validation error with resend option", "sortOrder": 2 },
+      { "type": "conflict", "behavior": "Account exists with different auth method → Show 'This email is registered with [method]. Please use that method.'", "sortOrder": 3 }
+    ]
+  },
+  {
+    "stepNumber": 3,
+    "title": "Session established and persisted",
+    "description": "System creates secure session token with auto-refresh capability, persists across browser restarts.",
+    "requirementKeys": ["FR-2"],
+    "failures": [
+      { "type": "other", "behavior": "Session creation fails due to backend error → Show 'Unable to complete sign-in. Please try again.' and clear partial auth state", "sortOrder": 1 }
+    ]
+  },
+  {
+    "stepNumber": 4,
+    "title": "Dashboard loads with photographer data",
+    "description": "Photographer is redirected to dashboard showing credit balance, event list, and quick action buttons.",
+    "requirementKeys": ["FR-20"],
+    "failures": [
+      { "type": "partial_completion", "behavior": "Dashboard loads but some data fails (e.g., credit balance unavailable) → Show skeleton UI with retry option for failed sections", "sortOrder": 1 },
+      { "type": "unavailable", "behavior": "Dashboard completely fails to load → Show error page with 'Try again' and 'Sign out' options", "sortOrder": 2 }
+    ]
+  }
+]

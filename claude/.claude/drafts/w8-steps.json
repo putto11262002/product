@@ -1,0 +1,62 @@
+[
+  {
+    "stepNumber": 1,
+    "title": "Scan QR Code",
+    "description": "Participant scans the event-specific QR code displayed at the venue, which opens the selfie search page in their mobile browser.",
+    "requirementKeys": ["FR-25", "NFR-8"],
+    "failures": [
+      { "type": "unavailable", "behavior": "QR code is damaged or unreadable → Show manual event code entry option", "sortOrder": 1 },
+      { "type": "validation_failed", "behavior": "QR code links to invalid/expired event → Show 'Event not found or has ended' with support link", "sortOrder": 2 },
+      { "type": "other", "behavior": "No camera permission on device → Show instructions to enable camera in browser settings", "sortOrder": 3 }
+    ]
+  },
+  {
+    "stepNumber": 2,
+    "title": "Review PDPA Consent",
+    "description": "Participant reads the PDPA consent notice explaining how their selfie will be used for face matching (in-memory only, never stored), and must actively accept to proceed.",
+    "requirementKeys": ["FR-22", "NFR-6"],
+    "failures": [
+      { "type": "permission_denied", "behavior": "Participant declines consent → Block selfie upload, show 'Consent required' with option to review again", "sortOrder": 1 },
+      { "type": "unavailable", "behavior": "Consent document fails to load → Retry up to 3x, then show offline message with retry", "sortOrder": 2 }
+    ]
+  },
+  {
+    "stepNumber": 3,
+    "title": "Upload Selfie",
+    "description": "Participant takes or uploads a clear selfie photo. System validates image quality and detects face before proceeding.",
+    "requirementKeys": ["FR-11", "NFR-4", "NFR-6"],
+    "failures": [
+      { "type": "validation_failed", "behavior": "No face detected → Show 'No face found. Please take a clear selfie' with tips", "sortOrder": 1 },
+      { "type": "validation_failed", "behavior": "Multiple faces detected → Show 'Multiple faces detected. Please take a solo selfie'", "sortOrder": 2 },
+      { "type": "validation_failed", "behavior": "Image too blurry/dark/low quality → Show 'Photo quality too low' with quality tips", "sortOrder": 3 },
+      { "type": "validation_failed", "behavior": "File too large (>10MB) → Auto-compress if possible, or show 'File too large'", "sortOrder": 4 },
+      { "type": "other", "behavior": "Camera access denied at OS level → Show fallback 'Upload from gallery' option", "sortOrder": 5 },
+      { "type": "unavailable", "behavior": "Upload fails due to network error → Show retry button", "sortOrder": 6 }
+    ]
+  },
+  {
+    "stepNumber": 4,
+    "title": "View Matching Photos",
+    "description": "System finds photos with participant's face and displays them in a gallery. Participant browses their matched photos.",
+    "requirementKeys": ["FR-11", "NFR-1", "NFR-4"],
+    "failures": [
+      { "type": "partial_completion", "behavior": "No matches found → Show 'No photos found. Try a different selfie' with tips and retry option", "sortOrder": 1 },
+      { "type": "unavailable", "behavior": "Face matching service timeout → Show loading state, retry once, then 'Service busy, try again'", "sortOrder": 2 },
+      { "type": "unavailable", "behavior": "Photo thumbnails fail to load → Show placeholder images with retry", "sortOrder": 3 },
+      { "type": "conflict", "behavior": "Event photos not yet processed → Show 'Photos still being processed. Check back soon'", "sortOrder": 4 }
+    ]
+  },
+  {
+    "stepNumber": 5,
+    "title": "Select and Download Photos",
+    "description": "Participant selects desired photos (multi-select supported) and downloads individually or as ZIP.",
+    "requirementKeys": ["FR-11"],
+    "failures": [
+      { "type": "validation_failed", "behavior": "No photos selected when clicking download → Show 'Please select at least one photo' tooltip", "sortOrder": 1 },
+      { "type": "unavailable", "behavior": "Download fails due to network → Show resume/retry button, preserve selection", "sortOrder": 2 },
+      { "type": "unavailable", "behavior": "ZIP generation times out (50+ photos) → Fall back to sequential individual downloads", "sortOrder": 3 },
+      { "type": "other", "behavior": "Browser blocks download due to popup settings → Show instructions, provide 'Share' link alternative", "sortOrder": 4 },
+      { "type": "partial_completion", "behavior": "Some photos fail to download → Download successful ones, show failed list with retry", "sortOrder": 5 }
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "name": "product",
+  "private": true,
+  "workspaces": [
+    "core",
+    "api",
+    "cli",
+    "web"
+  ]
+}

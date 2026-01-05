@@ -1,0 +1,79 @@
+[
+  {
+    "key": "O-1",
+    "title": "Photographer Acquisition & Activation",
+    "description": "Photographers discover, sign up, purchase credits, and create their first event successfully.",
+    "sortOrder": 1,
+    "successSignals": [
+      { "type": "metric", "name": "Signups in 30 days", "description": "50+ photographers sign up in first 30 days post-launch" },
+      { "type": "metric", "name": "First purchase conversion", "description": "70%+ of signups complete first credit purchase within 7 days" },
+      { "type": "metric", "name": "First event creation", "description": "80%+ of credit purchasers create and publish first event within 14 days" },
+      { "type": "metric", "name": "Photographer satisfaction", "description": "80%+ satisfaction score from post-event survey" },
+      { "type": "metric", "name": "Retention rate", "description": "40%+ monthly active photographer retention (return for 2nd event within 30 days)" }
+    ],
+    "guardrailSignals": [
+      { "type": "metric", "name": "Technical churn", "description": "<10% photographer churn due to technical failures (upload errors, face detection failures)" },
+      { "type": "metric", "name": "Refund rate", "description": "<5% refund requests on credit purchases" },
+      { "type": "note", "name": "Public complaints", "description": "Zero public complaints on social media about data leaks or photo mix-ups" },
+      { "type": "metric", "name": "Event abandonment", "description": "<15% event abandonment rate (events with 0 photos uploaded after 7 days)" }
+    ]
+  },
+  {
+    "key": "O-2",
+    "title": "Participant Photo Discovery Success",
+    "description": "Participants find their photos quickly and successfully via selfie search.",
+    "sortOrder": 2,
+    "successSignals": [
+      { "type": "metric", "name": "Search success rate", "description": "70%+ of participants who attempt selfie search find ≥1 photo of themselves" },
+      { "type": "metric", "name": "Download conversion", "description": "50%+ of participants who find photos download ≥1 photo" },
+      { "type": "metric", "name": "Search latency p95", "description": "Average selfie search latency <3 seconds (p95)" },
+      { "type": "metric", "name": "First attempt success", "description": "60%+ of participants discover photos within first search attempt (no retry needed)" },
+      { "type": "metric", "name": "Photos per participant", "description": "Average photos downloaded per participant ≥3" }
+    ],
+    "guardrailSignals": [
+      { "type": "metric", "name": "False positive rate", "description": "<5% false positive rate (participant shown photos without them in it, based on manual audit)" },
+      { "type": "metric", "name": "Latency drop-off", "description": "<20% participant drop-off due to search latency >5 seconds" },
+      { "type": "note", "name": "Cross-event leakage", "description": "Zero incidents of cross-event photo leakage (participant sees photos from wrong event)" },
+      { "type": "metric", "name": "Missing photo complaints", "description": "<10% participant complaints about missing photos (where photographer confirms photo exists)" }
+    ]
+  },
+  {
+    "key": "O-3",
+    "title": "Platform Reliability & Performance",
+    "description": "Platform operates reliably under load with fast response times and zero data integrity issues.",
+    "sortOrder": 3,
+    "successSignals": [
+      { "type": "metric", "name": "API uptime", "description": "99.5%+ API uptime (excludes scheduled maintenance)" },
+      { "type": "metric", "name": "Face detection success", "description": "95%+ face detection success rate (photos with ≥1 face detected)" },
+      { "type": "metric", "name": "Upload success rate", "description": "98%+ photo upload success rate (includes web and FTP)" },
+      { "type": "metric", "name": "Search latency", "description": "Selfie search latency p95 <3s, p99 <5s" },
+      { "type": "metric", "name": "Gallery load time", "description": "Gallery page load time p95 <2 seconds" },
+      { "type": "note", "name": "Data integrity", "description": "Zero data loss incidents (photos, credits, events)" }
+    ],
+    "guardrailSignals": [
+      { "type": "note", "name": "Cross-event access", "description": "Zero incidents of participant accessing photos from events they didn't attend" },
+      { "type": "metric", "name": "System error rate", "description": "<1% of photos fail face detection due to system errors (vs user error like no faces)" },
+      { "type": "metric", "name": "Credit accuracy", "description": "<0.1% credit deduction errors (double-charge, wrong amount)" },
+      { "type": "note", "name": "Collection isolation", "description": "Zero AWS Rekognition collection ID collisions (cross-event contamination)" },
+      { "type": "metric", "name": "Alert latency", "description": "<5 minutes to detect and alert on critical failures" }
+    ]
+  },
+  {
+    "key": "O-4",
+    "title": "Business Viability",
+    "description": "Platform operates profitably with healthy unit economics and sustainable margins.",
+    "sortOrder": 4,
+    "successSignals": [
+      { "type": "metric", "name": "Gross margin", "description": "Gross margin ≥32.4% across all credit packages" },
+      { "type": "metric", "name": "Cost per photo", "description": "Infrastructure cost per photo delivered <0.10฿ (R2, Rekognition, Workers combined)" },
+      { "type": "metric", "name": "Credit utilization", "description": "60%+ credit utilization rate (purchased credits used before expiry)" },
+      { "type": "metric", "name": "Payment success", "description": "95%+ payment success rate (Stripe authorization success)" }
+    ],
+    "guardrailSignals": [
+      { "type": "metric", "name": "Cost growth", "description": "Infrastructure cost growth <20% quarter-over-quarter" },
+      { "type": "metric", "name": "Technical refunds", "description": "<10% credit refunds due to technical issues (vs user-requested)" },
+      { "type": "metric", "name": "Chargeback rate", "description": "<0.5% fraudulent credit purchases (chargeback rate)" },
+      { "type": "metric", "name": "Pricing accuracy", "description": "<5% revenue loss due to pricing bugs (wrong credit deduction amounts)" }
+    ]
+  }
+]

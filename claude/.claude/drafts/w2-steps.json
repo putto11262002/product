@@ -1,0 +1,57 @@
+[
+  {
+    "stepNumber": 1,
+    "title": "Select Event",
+    "description": "Photographer navigates to event detail page or selects event from dropdown.",
+    "requirementKeys": ["FR-7"],
+    "failures": [
+      { "type": "permission_denied", "behavior": "Photographer doesn't own the event → Show error, redirect to events list", "sortOrder": 1 },
+      { "type": "unavailable", "behavior": "Event is archived or deleted → Show error, offer view archived option", "sortOrder": 2 }
+    ]
+  },
+  {
+    "stepNumber": 2,
+    "title": "Select and upload photos",
+    "description": "Photographer drags and drops or browses to select photo files (JPEG, PNG, HEIC, WebP). Upload starts immediately in background — no confirmation step needed. Photographer can continue adding more files while previous uploads are in progress.",
+    "requirementKeys": ["FR-7", "NFR-3"],
+    "failures": [
+      { "type": "validation_failed", "behavior": "Files exceeding 5MB → Reject inline with file size shown, other files continue uploading", "sortOrder": 1 },
+      { "type": "validation_failed", "behavior": "Unsupported file formats → Reject inline, show supported formats", "sortOrder": 2 },
+      { "type": "validation_failed", "behavior": "Corrupted or unreadable image files → Reject per file, other files continue", "sortOrder": 3 },
+      { "type": "conflict", "behavior": "Duplicate filenames detected → Auto-rename with suffix, continue upload", "sortOrder": 4 },
+      { "type": "unavailable", "behavior": "Network error → Auto-retry up to 3x per file, then show manual retry option", "sortOrder": 5 },
+      { "type": "partial_completion", "behavior": "Some uploads fail → Show failed files with retry option, successful files proceed", "sortOrder": 6 },
+      { "type": "unavailable", "behavior": "Storage quota exceeded → Pause new uploads, show quota usage", "sortOrder": 7 }
+    ]
+  },
+  {
+    "stepNumber": 3,
+    "title": "View upload progress and completion",
+    "description": "Photographer sees per-file progress indicators during upload and success confirmation when complete. Can continue using dashboard while uploads finish in background.",
+    "requirementKeys": ["FR-7"],
+    "failures": [
+      { "type": "other", "behavior": "Upload takes longer than expected → Show progress, continue in background, no blocking", "sortOrder": 1 }
+    ]
+  },
+  {
+    "stepNumber": 4,
+    "title": "View face detection status",
+    "description": "System automatically starts face detection after upload. Photographer sees processing status (e.g., '45/100 photos processed').",
+    "requirementKeys": ["FR-9", "NFR-4"],
+    "failures": [
+      { "type": "unavailable", "behavior": "Face detection queue unavailable → Show warning, photos accessible but not searchable yet", "sortOrder": 1 },
+      { "type": "partial_completion", "behavior": "Face detection fails on some photos → Show count processed vs skipped", "sortOrder": 2 },
+      { "type": "other", "behavior": "Face detection accuracy below threshold → Log for manual review", "sortOrder": 3 }
+    ]
+  },
+  {
+    "stepNumber": 5,
+    "title": "Browse uploaded photos",
+    "description": "Photographer views uploaded photos in event gallery with face count badges per photo.",
+    "requirementKeys": ["FR-9"],
+    "failures": [
+      { "type": "other", "behavior": "Some photos still processing → Show 'Processing...' badge, photo viewable but not searchable yet", "sortOrder": 1 },
+      { "type": "other", "behavior": "No faces detected in photo → Show 'No faces found' badge, photo in gallery but not in face search", "sortOrder": 2 }
+    ]
+  }
+]

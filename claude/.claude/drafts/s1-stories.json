@@ -1,0 +1,282 @@
+[
+  {
+    "key": "US-1",
+    "title": "First-time photographer signs up with social login or email",
+    "description": "Photographer creates account via Google, LINE, or email verification with PDPA consent",
+    "sortOrder": 1,
+    "acceptanceCriteria": {
+      "social_login": "Can choose Google login, LINE login, or email signup",
+      "social_return": "Social login creates account automatically on return",
+      "email_verify": "Email signup sends verification code, validates, creates account",
+      "pdpa_required": "PDPA consent required before signup completes",
+      "fallback": "Failed social login shows fallback to email",
+      "error_handling": "Invalid code shows error with resend option"
+    },
+    "requirementKeys": ["FR-1", "FR-21", "FR-2"],
+    "tasks": [
+      { "title": "Photographer account schema", "category": "data", "status": "todo", "sortOrder": 1 },
+      { "title": "Session schema", "category": "data", "status": "todo", "sortOrder": 2 },
+      { "title": "Consent record schema", "category": "data", "status": "todo", "sortOrder": 3 },
+      { "title": "Social login handlers (Google, LINE per FR-1)", "category": "backend", "status": "todo", "sortOrder": 4 },
+      { "title": "Email verification flow", "category": "backend", "status": "todo", "sortOrder": 5 },
+      { "title": "Session management", "category": "backend", "status": "todo", "sortOrder": 6 },
+      { "title": "PDPA consent validation and storage", "category": "backend", "status": "todo", "sortOrder": 7 },
+      { "title": "Rate limiting for verification requests", "category": "backend", "status": "todo", "sortOrder": 8 },
+      { "title": "Signup page with auth options", "category": "frontend", "status": "todo", "sortOrder": 9 },
+      { "title": "Email verification form", "category": "frontend", "status": "todo", "sortOrder": 10 },
+      { "title": "PDPA consent component", "category": "frontend", "status": "todo", "sortOrder": 11 },
+      { "title": "Error states for auth failures", "category": "frontend", "status": "todo", "sortOrder": 12 },
+      { "title": "Test social login creates account and session", "category": "tests", "status": "todo", "sortOrder": 13 },
+      { "title": "Test email verification flow end-to-end", "category": "tests", "status": "todo", "sortOrder": 14 },
+      { "title": "Test signup blocked without PDPA consent", "category": "tests", "status": "todo", "sortOrder": 15 },
+      { "title": "Track signup method chosen", "category": "telemetry", "status": "todo", "sortOrder": 16 },
+      { "title": "Track PDPA consent acceptance rate", "category": "telemetry", "status": "todo", "sortOrder": 17 }
+    ]
+  },
+  {
+    "key": "US-2",
+    "title": "Session persists and auto-restores on return visits",
+    "description": "Returning photographer session management with auto-refresh and persistence",
+    "sortOrder": 2,
+    "acceptanceCriteria": {
+      "valid_session": "Valid session redirects to dashboard immediately",
+      "expired_session": "Expired session redirects to login with message",
+      "auto_refresh": "Session auto-refreshes on activity",
+      "persistence": "Session persists across browser restarts",
+      "logout": "Logout clears session and redirects to login"
+    },
+    "requirementKeys": ["FR-2"],
+    "tasks": [
+      { "title": "Session persistence schema", "category": "data", "status": "todo", "sortOrder": 1 },
+      { "title": "Session expiry rules (TBD)", "category": "data", "status": "todo", "sortOrder": 2 },
+      { "title": "Session validation middleware", "category": "backend", "status": "todo", "sortOrder": 3 },
+      { "title": "Session refresh logic", "category": "backend", "status": "todo", "sortOrder": 4 },
+      { "title": "Logout endpoint", "category": "backend", "status": "todo", "sortOrder": 5 },
+      { "title": "Session check on app initialization", "category": "frontend", "status": "todo", "sortOrder": 6 },
+      { "title": "Automatic session refresh", "category": "frontend", "status": "todo", "sortOrder": 7 },
+      { "title": "Handle session expiry gracefully", "category": "frontend", "status": "todo", "sortOrder": 8 },
+      { "title": "Test valid session auto-restores", "category": "tests", "status": "todo", "sortOrder": 9 },
+      { "title": "Test session persists across browser restart", "category": "tests", "status": "todo", "sortOrder": 10 },
+      { "title": "Test logout clears session", "category": "tests", "status": "todo", "sortOrder": 11 },
+      { "title": "Track session duration", "category": "telemetry", "status": "todo", "sortOrder": 12 },
+      { "title": "Monitor session refresh success rate", "category": "telemetry", "status": "todo", "sortOrder": 13 }
+    ]
+  },
+  {
+    "key": "US-3",
+    "title": "Dashboard displays credit balance, events, and quick actions",
+    "description": "Photographer dashboard with credits, event list, and CTAs",
+    "sortOrder": 3,
+    "acceptanceCriteria": {
+      "credit_balance": "Shows credit balance with expiry breakdown",
+      "event_list": "Shows event list with photo counts",
+      "ctas": "Create Event and Buy Credits buttons prominent",
+      "empty_state": "Empty state for new photographers",
+      "performance": "Loads within 2 seconds (p95)"
+    },
+    "requirementKeys": ["FR-20"],
+    "tasks": [
+      { "title": "Credit transaction schema", "category": "data", "status": "todo", "sortOrder": 1 },
+      { "title": "Event summary view", "category": "data", "status": "todo", "sortOrder": 2 },
+      { "title": "Dashboard data endpoint (credits + events)", "category": "backend", "status": "todo", "sortOrder": 3 },
+      { "title": "Credit balance calculation with expiry", "category": "backend", "status": "todo", "sortOrder": 4 },
+      { "title": "Event list with photo counts aggregation", "category": "backend", "status": "todo", "sortOrder": 5 },
+      { "title": "Dashboard layout component", "category": "frontend", "status": "todo", "sortOrder": 6 },
+      { "title": "Credit balance display with expiry", "category": "frontend", "status": "todo", "sortOrder": 7 },
+      { "title": "Event list with photo count cards", "category": "frontend", "status": "todo", "sortOrder": 8 },
+      { "title": "Empty state for no events", "category": "frontend", "status": "todo", "sortOrder": 9 },
+      { "title": "Skeleton loading placeholders", "category": "frontend", "status": "todo", "sortOrder": 10 },
+      { "title": "Test dashboard loads with correct data", "category": "tests", "status": "todo", "sortOrder": 11 },
+      { "title": "Test empty state for new photographers", "category": "tests", "status": "todo", "sortOrder": 12 },
+      { "title": "Test dashboard loads within 2s", "category": "tests", "status": "todo", "sortOrder": 13 },
+      { "title": "Track dashboard load time (p50, p95)", "category": "telemetry", "status": "todo", "sortOrder": 14 },
+      { "title": "Track CTA click rates", "category": "telemetry", "status": "todo", "sortOrder": 15 }
+    ]
+  },
+  {
+    "key": "US-4",
+    "title": "Select and complete credit package purchase",
+    "description": "Credit package selection and payment flow",
+    "sortOrder": 4,
+    "acceptanceCriteria": {
+      "view_packages": "View available credit packages with pricing",
+      "payment_flow": "Package selection opens payment flow",
+      "credits_added": "Payment completion adds credits immediately",
+      "error_handling": "Payment declined shows error with retry option",
+      "confirmation": "Receipt/confirmation shown after success"
+    },
+    "requirementKeys": ["FR-4", "FR-5"],
+    "tasks": [
+      { "title": "Credit package schema", "category": "data", "status": "todo", "sortOrder": 1 },
+      { "title": "Payment transaction schema", "category": "data", "status": "todo", "sortOrder": 2 },
+      { "title": "List credit packages endpoint", "category": "backend", "status": "todo", "sortOrder": 3 },
+      { "title": "Payment provider integration", "category": "backend", "status": "todo", "sortOrder": 4 },
+      { "title": "Initiate payment endpoint", "category": "backend", "status": "todo", "sortOrder": 5 },
+      { "title": "Payment webhook handler", "category": "backend", "status": "todo", "sortOrder": 6 },
+      { "title": "Credit allocation on successful payment", "category": "backend", "status": "todo", "sortOrder": 7 },
+      { "title": "Reconciliation job for stuck payments", "category": "backend", "status": "todo", "sortOrder": 8 },
+      { "title": "Credit package selection page", "category": "frontend", "status": "todo", "sortOrder": 9 },
+      { "title": "Payment checkout integration", "category": "frontend", "status": "todo", "sortOrder": 10 },
+      { "title": "Handle payment redirect return", "category": "frontend", "status": "todo", "sortOrder": 11 },
+      { "title": "Success confirmation with new balance", "category": "frontend", "status": "todo", "sortOrder": 12 },
+      { "title": "Test payment flow end-to-end", "category": "tests", "status": "todo", "sortOrder": 13 },
+      { "title": "Test credits added after payment", "category": "tests", "status": "todo", "sortOrder": 14 },
+      { "title": "Test declined payment shows retry", "category": "tests", "status": "todo", "sortOrder": 15 },
+      { "title": "Track package selection distribution", "category": "telemetry", "status": "todo", "sortOrder": 16 },
+      { "title": "Monitor payment success/decline rates", "category": "telemetry", "status": "todo", "sortOrder": 17 }
+    ]
+  },
+  {
+    "key": "US-5",
+    "title": "Create event with name and optional dates",
+    "description": "Event creation with QR code and face index initialization",
+    "sortOrder": 5,
+    "acceptanceCriteria": {
+      "event_name": "Enter event name (required)",
+      "event_date": "Optionally add event start date",
+      "immediate_update": "Event appears in dashboard immediately",
+      "event_code": "Unique event code generated",
+      "qr_code": "QR code generated and downloadable",
+      "face_index": "Face detection index initialized"
+    },
+    "requirementKeys": ["FR-6", "FR-25"],
+    "tasks": [
+      { "title": "Event schema", "category": "data", "status": "todo", "sortOrder": 1 },
+      { "title": "Face detection index schema", "category": "data", "status": "todo", "sortOrder": 2 },
+      { "title": "Create event endpoint", "category": "backend", "status": "todo", "sortOrder": 3 },
+      { "title": "Unique event code generation", "category": "backend", "status": "todo", "sortOrder": 4 },
+      { "title": "QR code image generation", "category": "backend", "status": "todo", "sortOrder": 5 },
+      { "title": "Initialize face detection index", "category": "backend", "status": "todo", "sortOrder": 6 },
+      { "title": "Retry logic for index creation failures", "category": "backend", "status": "todo", "sortOrder": 7 },
+      { "title": "Event creation form", "category": "frontend", "status": "todo", "sortOrder": 8 },
+      { "title": "Client-side validation", "category": "frontend", "status": "todo", "sortOrder": 9 },
+      { "title": "QR code preview after creation", "category": "frontend", "status": "todo", "sortOrder": 10 },
+      { "title": "Test event created with name and date", "category": "tests", "status": "todo", "sortOrder": 11 },
+      { "title": "Test event code uniqueness", "category": "tests", "status": "todo", "sortOrder": 12 },
+      { "title": "Test QR code generated correctly", "category": "tests", "status": "todo", "sortOrder": 13 },
+      { "title": "Track event creation rate", "category": "telemetry", "status": "todo", "sortOrder": 14 },
+      { "title": "Monitor index initialization latency", "category": "telemetry", "status": "todo", "sortOrder": 15 }
+    ]
+  },
+  {
+    "key": "US-6",
+    "title": "QR code links to selfie search and is downloadable",
+    "description": "QR code display and download for event distribution",
+    "sortOrder": 6,
+    "acceptanceCriteria": {
+      "display": "QR code displayed on event card",
+      "download": "Downloadable in PNG format",
+      "scannable": "Scans successfully in mobile camera apps",
+      "correct_link": "Opens selfie search page for correct event"
+    },
+    "requirementKeys": ["FR-25"],
+    "tasks": [
+      { "title": "QR code generation with event URL", "category": "backend", "status": "todo", "sortOrder": 1 },
+      { "title": "QR code download endpoint", "category": "backend", "status": "todo", "sortOrder": 2 },
+      { "title": "Display QR code on event card", "category": "frontend", "status": "todo", "sortOrder": 3 },
+      { "title": "Download button for QR code", "category": "frontend", "status": "todo", "sortOrder": 4 },
+      { "title": "QR code preview modal", "category": "frontend", "status": "todo", "sortOrder": 5 },
+      { "title": "Test QR code contains correct URL", "category": "tests", "status": "todo", "sortOrder": 6 },
+      { "title": "Test QR code scans in iOS/Android", "category": "tests", "status": "todo", "sortOrder": 7 },
+      { "title": "Test download saves correct file", "category": "tests", "status": "todo", "sortOrder": 8 },
+      { "title": "Track QR code download rate", "category": "telemetry", "status": "todo", "sortOrder": 9 }
+    ]
+  },
+  {
+    "key": "US-7",
+    "title": "Background photo upload with immediate processing (Google Drive style)",
+    "description": "Drag-and-drop photo upload with background processing",
+    "sortOrder": 7,
+    "acceptanceCriteria": {
+      "input_methods": "Drag-and-drop and file picker supported",
+      "formats": "Accepts JPEG, PNG, HEIC, WebP (max 5MB each per FR-7)",
+      "immediate_start": "Upload starts immediately (no confirmation)",
+      "add_while_uploading": "Can add more files while uploading",
+      "progress": "Per-file progress indicators",
+      "retry": "Failed uploads retry automatically",
+      "performance": "100 photos upload in <5 minutes on 3Mbps (per NFR-3)"
+    },
+    "requirementKeys": ["FR-7", "NFR-3"],
+    "tasks": [
+      { "title": "Photo schema", "category": "data", "status": "todo", "sortOrder": 1 },
+      { "title": "Direct-to-storage upload mechanism", "category": "backend", "status": "todo", "sortOrder": 2 },
+      { "title": "File validation (type, size per FR-7)", "category": "backend", "status": "todo", "sortOrder": 3 },
+      { "title": "Upload completion handling", "category": "backend", "status": "todo", "sortOrder": 4 },
+      { "title": "Automatic retry logic", "category": "backend", "status": "todo", "sortOrder": 5 },
+      { "title": "Event selection dropdown", "category": "frontend", "status": "todo", "sortOrder": 6 },
+      { "title": "Drag-and-drop zone", "category": "frontend", "status": "todo", "sortOrder": 7 },
+      { "title": "File picker with multi-select", "category": "frontend", "status": "todo", "sortOrder": 8 },
+      { "title": "Client-side validation", "category": "frontend", "status": "todo", "sortOrder": 9 },
+      { "title": "Background upload queue (concurrency TBD)", "category": "frontend", "status": "todo", "sortOrder": 10 },
+      { "title": "Per-file progress bars", "category": "frontend", "status": "todo", "sortOrder": 11 },
+      { "title": "Automatic retry with backoff", "category": "frontend", "status": "todo", "sortOrder": 12 },
+      { "title": "Test drag-and-drop selection", "category": "tests", "status": "todo", "sortOrder": 13 },
+      { "title": "Test validation rejects invalid files", "category": "tests", "status": "todo", "sortOrder": 14 },
+      { "title": "Test upload starts immediately", "category": "tests", "status": "todo", "sortOrder": 15 },
+      { "title": "Test 100 photos in <5 min on 3Mbps", "category": "tests", "status": "todo", "sortOrder": 16 },
+      { "title": "Track upload batch sizes", "category": "telemetry", "status": "todo", "sortOrder": 17 },
+      { "title": "Monitor upload success/failure rates", "category": "telemetry", "status": "todo", "sortOrder": 18 }
+    ]
+  },
+  {
+    "key": "US-8",
+    "title": "Automatic face detection and indexing after upload",
+    "description": "Background face detection with progress status",
+    "sortOrder": 8,
+    "acceptanceCriteria": {
+      "auto_start": "Starts automatically after upload completes",
+      "progress": "Shows processing status (45/100 processed)",
+      "no_faces": "Photos with no faces accepted but excluded from index",
+      "retry": "Detection errors retry automatically",
+      "face_count": "Face count badge on each photo",
+      "accuracy": "95%+ accuracy on clear photos (per NFR-4)"
+    },
+    "requirementKeys": ["FR-9", "NFR-4"],
+    "tasks": [
+      { "title": "Face detection job schema", "category": "data", "status": "todo", "sortOrder": 1 },
+      { "title": "Face index storage schema", "category": "data", "status": "todo", "sortOrder": 2 },
+      { "title": "Face detection service integration", "category": "backend", "status": "todo", "sortOrder": 3 },
+      { "title": "Background job to process photos", "category": "backend", "status": "todo", "sortOrder": 4 },
+      { "title": "Store detected faces in index", "category": "backend", "status": "todo", "sortOrder": 5 },
+      { "title": "Retry logic for detection errors", "category": "backend", "status": "todo", "sortOrder": 6 },
+      { "title": "Processing status endpoint", "category": "backend", "status": "todo", "sortOrder": 7 },
+      { "title": "Processing status component", "category": "frontend", "status": "todo", "sortOrder": 8 },
+      { "title": "Status updates (mechanism TBD)", "category": "frontend", "status": "todo", "sortOrder": 9 },
+      { "title": "Face count badges on thumbnails", "category": "frontend", "status": "todo", "sortOrder": 10 },
+      { "title": "Test detection triggered after upload", "category": "tests", "status": "todo", "sortOrder": 11 },
+      { "title": "Test photos with no faces handled", "category": "tests", "status": "todo", "sortOrder": 12 },
+      { "title": "Test 95% accuracy on sample set", "category": "tests", "status": "todo", "sortOrder": 13 },
+      { "title": "Track detection latency", "category": "telemetry", "status": "todo", "sortOrder": 14 },
+      { "title": "Monitor detection success/failure rates", "category": "telemetry", "status": "todo", "sortOrder": 15 }
+    ]
+  },
+  {
+    "key": "US-9",
+    "title": "Event gallery displays photos with face counts",
+    "description": "Photo gallery with thumbnails and processing status",
+    "sortOrder": 9,
+    "acceptanceCriteria": {
+      "grid": "Grid of photo thumbnails",
+      "face_badges": "Face count badges after processing",
+      "processing_indicator": "Processing indicator on pending photos",
+      "full_view": "Click thumbnail to view full-size",
+      "pagination": "Pagination or infinite scroll",
+      "live_update": "Updates as photos finish processing"
+    },
+    "requirementKeys": ["FR-9"],
+    "tasks": [
+      { "title": "Thumbnail generation on upload", "category": "data", "status": "todo", "sortOrder": 1 },
+      { "title": "Event photos endpoint with face counts", "category": "backend", "status": "todo", "sortOrder": 2 },
+      { "title": "Pagination support", "category": "backend", "status": "todo", "sortOrder": 3 },
+      { "title": "Photo gallery grid", "category": "frontend", "status": "todo", "sortOrder": 4 },
+      { "title": "Face count badges", "category": "frontend", "status": "todo", "sortOrder": 5 },
+      { "title": "Processing indicators", "category": "frontend", "status": "todo", "sortOrder": 6 },
+      { "title": "Lightbox for full-size view", "category": "frontend", "status": "todo", "sortOrder": 7 },
+      { "title": "Infinite scroll or pagination", "category": "frontend", "status": "todo", "sortOrder": 8 },
+      { "title": "Test gallery displays photos", "category": "tests", "status": "todo", "sortOrder": 9 },
+      { "title": "Test face counts accurate", "category": "tests", "status": "todo", "sortOrder": 10 },
+      { "title": "Test pagination works", "category": "tests", "status": "todo", "sortOrder": 11 },
+      { "title": "Track gallery load time", "category": "telemetry", "status": "todo", "sortOrder": 12 }
+    ]
+  }
+]

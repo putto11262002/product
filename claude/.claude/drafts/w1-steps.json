@@ -1,0 +1,68 @@
+[
+  {
+    "stepNumber": 1,
+    "title": "Sign up and accept PDPA consent",
+    "description": "Photographer visits dashboard, chooses social login (Google/LINE) or email signup, completes verification, and accepts PDPA consent before accessing dashboard.",
+    "requirementKeys": ["FR-1", "FR-21"],
+    "failures": [
+      { "type": "permission_denied", "behavior": "OAuth provider rejects or user denies permissions → Show error, allow retry or switch to email", "sortOrder": 1 },
+      { "type": "validation_failed", "behavior": "Email verification link expires or invalid email → Show error, resend option", "sortOrder": 2 },
+      { "type": "conflict", "behavior": "Email already registered → Redirect to login with 'Account exists' message", "sortOrder": 3 },
+      { "type": "other", "behavior": "User declines PDPA consent → Cannot proceed, show explanation", "sortOrder": 4 }
+    ]
+  },
+  {
+    "stepNumber": 2,
+    "title": "View dashboard and credit balance",
+    "description": "After successful login, photographer sees dashboard with zero credit balance, empty event list, and prominent 'Purchase Credits' CTA.",
+    "requirementKeys": ["FR-2", "FR-20"],
+    "failures": [
+      { "type": "unavailable", "behavior": "Session expired or invalid → Auto-refresh token, or redirect to login if refresh fails", "sortOrder": 1 },
+      { "type": "other", "behavior": "Dashboard data fails to load → Show cached data or error state with retry", "sortOrder": 2 }
+    ]
+  },
+  {
+    "stepNumber": 3,
+    "title": "Purchase credit package",
+    "description": "Photographer selects credit package, completes payment via payment provider, receives confirmation.",
+    "requirementKeys": ["FR-4", "FR-5"],
+    "failures": [
+      { "type": "unavailable", "behavior": "Payment provider unavailable or timeout → Show error, suggest retry", "sortOrder": 1 },
+      { "type": "validation_failed", "behavior": "Payment declined → Show specific error, allow retry", "sortOrder": 2 },
+      { "type": "partial_completion", "behavior": "Payment succeeded but credit update fails → Log for reconciliation, show 'Processing' status", "sortOrder": 3 },
+      { "type": "other", "behavior": "User abandons payment → Save cart state, send reminder email", "sortOrder": 4 }
+    ]
+  },
+  {
+    "stepNumber": 4,
+    "title": "Create first event",
+    "description": "Photographer clicks 'Create Event', enters event name, optionally adds event dates, submits form.",
+    "requirementKeys": ["FR-6"],
+    "failures": [
+      { "type": "validation_failed", "behavior": "Event name empty, too long, or invalid characters → Show inline validation error", "sortOrder": 1 },
+      { "type": "validation_failed", "behavior": "Invalid date format or end date before start date → Show date validation error", "sortOrder": 2 },
+      { "type": "other", "behavior": "Insufficient credits → Show warning, redirect to purchase", "sortOrder": 3 },
+      { "type": "unavailable", "behavior": "Face index creation service unavailable → Queue for retry, show 'Processing' status", "sortOrder": 4 }
+    ]
+  },
+  {
+    "stepNumber": 5,
+    "title": "Download QR code",
+    "description": "Event created successfully, photographer sees event card with QR code, downloads QR for printing.",
+    "requirementKeys": ["FR-25"],
+    "failures": [
+      { "type": "other", "behavior": "QR download fails (browser blocks, network error) → Show retry, offer alternative formats", "sortOrder": 1 },
+      { "type": "unavailable", "behavior": "QR generation slow or timeout → Show loading, generate async and notify", "sortOrder": 2 }
+    ]
+  },
+  {
+    "stepNumber": 6,
+    "title": "Verify selfie search page link",
+    "description": "Photographer scans QR code or clicks link to verify it correctly opens guest selfie search page.",
+    "requirementKeys": ["FR-25"],
+    "failures": [
+      { "type": "other", "behavior": "QR code points to wrong event or 404 → Log error, regenerate QR, notify photographer", "sortOrder": 1 },
+      { "type": "unavailable", "behavior": "Selfie search page unavailable → Show maintenance page", "sortOrder": 2 }
+    ]
+  }
+]

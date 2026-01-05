@@ -1,0 +1,26 @@
+[
+  {
+    "key": "O-1",
+    "title": "Photographer Acquisition & Activation",
+    "description": "Success: 50+ signups in 30 days, 70%+ complete first purchase within 7 days, 80%+ create first event within 14 days, 80%+ satisfaction score. Guardrails: <10% churn from technical failures, <5% refund requests, zero public complaints about data leaks.",
+    "sortOrder": 1
+  },
+  {
+    "key": "O-2",
+    "title": "Participant Photo Discovery Success",
+    "description": "Success: 70%+ of selfie searches find ≥1 photo, 50%+ who find photos download ≥1, <3s search latency (p95), 60%+ find photos on first attempt. Guardrails: <5% false positive rate, <20% drop-off from latency >5s, zero cross-event photo leakage.",
+    "sortOrder": 2
+  },
+  {
+    "key": "O-3",
+    "title": "Platform Reliability & Performance",
+    "description": "Success: 99.5%+ API uptime, 95%+ face detection success rate, 98%+ photo upload success rate, <3s selfie search p95, <2s gallery page load p95. Guardrails: zero cross-event access, <1% system errors in face detection, <0.1% credit deduction errors.",
+    "sortOrder": 3
+  },
+  {
+    "key": "O-4",
+    "title": "Business Viability",
+    "description": "Success: ≥32.4% gross margin, <0.10฿ infrastructure cost per photo, 60%+ credit utilization before expiry, 95%+ payment success rate. Guardrails: cost growth <20% QoQ, <10% technical refunds, <0.5% chargeback rate.",
+    "sortOrder": 4
+  }
+]

@@ -1,0 +1,83 @@
+[
+  {
+    "key": "O-1",
+    "title": "Increase user engagement",
+    "description": "Drive measurable increases in active user participation and retention",
+    "sortOrder": 1,
+    "successSignals": [
+      "50+ new user signups per week",
+      {
+        "type": "metric",
+        "name": "Weekly Active Users (WAU)",
+        "description": "Count of unique users with at least one session per week",
+        "query": "SELECT COUNT(DISTINCT user_id) FROM sessions WHERE created_at >= NOW() - INTERVAL '7 days'"
+      },
+      {
+        "type": "metric",
+        "name": "Session duration",
+        "description": "Average time spent per session",
+        "query": "SELECT AVG(duration) FROM sessions WHERE created_at >= NOW() - INTERVAL '7 days'"
+      },
+      {
+        "type": "dashboard",
+        "name": "Growth Dashboard",
+        "description": "Real-time user acquisition and engagement metrics",
+        "link": "https://dashboard.example.com/growth"
+      }
+    ],
+    "guardrailSignals": [
+      "Churn rate stays below 10%",
+      {
+        "type": "metric",
+        "name": "7-day churn rate",
+        "description": "Percentage of users who don't return after 7 days",
+        "query": "SELECT churn_rate FROM user_retention WHERE period = '7d'"
+      },
+      {
+        "type": "log",
+        "name": "Error rate alerts",
+        "description": "Application errors exceeding threshold",
+        "query": "errors_per_minute > 10"
+      },
+      {
+        "type": "event",
+        "name": "Support ticket spike",
+        "description": "Unusual increase in user-reported issues"
+      }
+    ]
+  },
+  {
+    "key": "O-2",
+    "title": "Improve feature adoption",
+    "description": "Increase usage of core product features among new users",
+    "sortOrder": 2,
+    "successSignals": [
+      "60% of new users complete onboarding flow",
+      {
+        "type": "metric",
+        "name": "Feature adoption rate",
+        "description": "Percentage of users who use each core feature at least once",
+        "query": "SELECT feature_name, COUNT(DISTINCT user_id) / (SELECT COUNT(*) FROM users WHERE created_at >= NOW() - INTERVAL '30 days') FROM feature_usage GROUP BY feature_name"
+      },
+      {
+        "type": "event",
+        "name": "Onboarding completion",
+        "description": "User successfully completes all onboarding steps"
+      }
+    ],
+    "guardrailSignals": [
+      "Time-to-first-value remains under 5 minutes",
+      {
+        "type": "metric",
+        "name": "Average time to first action",
+        "description": "Time from signup to first meaningful user action",
+        "query": "SELECT AVG(time_to_first_action) FROM user_analytics WHERE signup_date >= NOW() - INTERVAL '30 days'"
+      },
+      {
+        "type": "note",
+        "name": "User feedback sentiment",
+        "description": "Monitor sentiment in onboarding feedback surveys"
+      }
+    ]
+  }
+]

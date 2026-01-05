@@ -1,0 +1,123 @@
+# Quick Start: Outcome Signals
+
+## Minimal Example
+
+```json
+[
+  {
+    "key": "O-1",
+    "title": "Increase user signups",
+    "successSignals": [
+      "50+ weekly signups"
+    ],
+    "guardrailSignals": [
+      "Churn < 10%"
+    ]
+  }
+]
+```
+
+## With Rich Signals
+
+```json
+[
+  {
+    "key": "O-1",
+    "title": "Increase user signups",
+    "description": "Drive measurable growth in new user acquisition",
+    "sortOrder": 1,
+    "successSignals": [
+      "50+ weekly signups",
+      {
+        "type": "metric",
+        "name": "Weekly signups",
+        "query": "SELECT COUNT(*) FROM users WHERE created_at >= NOW() - INTERVAL '7 days'"
+      },
+      {
+        "type": "dashboard",
+        "name": "Growth Dashboard",
+        "link": "https://metrics.example.com/growth"
+      }
+    ],
+    "guardrailSignals": [
+      "Churn rate stays below 10%",
+      {
+        "type": "metric",
+        "name": "7-day churn",
+        "query": "SELECT churn_rate FROM retention WHERE period = '7d'"
+      }
+    ]
+  }
+]
+```
+
+## Signal Types Reference
+
+| Type | Use Case | Example |
+|------|----------|---------|
+| `metric` | Quantitative measurements | `{ "type": "metric", "name": "DAU", "query": "SELECT COUNT(*)..." }` |
+| `event` | Discrete occurrences | `{ "type": "event", "name": "User completed onboarding" }` |
+| `log` | Log-based tracking | `{ "type": "log", "name": "Error rate", "query": "errors > 10" }` |
+| `dashboard` | External monitoring | `{ "type": "dashboard", "name": "Grafana", "link": "https://..." }` |
+| `note` | Qualitative checks | `{ "type": "note", "name": "User feedback", "description": "Monitor support tickets" }` |
+
+## Common Patterns
+
+### 1. Business Metric
+```json
+{
+  "type": "metric",
+  "name": "Monthly Recurring Revenue",
+  "description": "Total MRR from all active subscriptions",
+  "query": "SELECT SUM(amount) FROM subscriptions WHERE status = 'active'"
+}
+```
+
+### 2. User Behavior
+```json
+{
+  "type": "event",
+  "name": "Feature adoption",
+  "description": "User performs core action within first session"
+}
+```
+
+### 3. System Health
+```json
+{
+  "type": "metric",
+  "name": "API latency",
+  "description": "95th percentile response time",
+  "query": "histogram_quantile(0.95, api_latency_seconds)"
+}
+```
+
+### 4. Guardrail Threshold
+```json
+{
+  "type": "metric",
+  "name": "Error rate",
+  "query": "error_rate < 0.01",
+  "description": "Alert if errors exceed 1%"
+}
+```
+
+## Usage
+
+```bash
+# Set outcomes with signals
+product outcome set \
+  --initiative-id <uuid> \
+  --file outcomes.json
+
+# View outcomes (shows signals in structured format)
+product initiative show --id <uuid>
+```
+
+## Tips
+
+1. **Start Simple**: Use string signals first, add detail later
+2. **Be Observable**: Every signal should be measurable or trackable
+3. **Set Guardrails**: Define what NOT to do (churn, errors, latency)
+4. **Link Systems**: Connect to existing dashboards and monitoring
+5. **Version Control**: Keep outcome definitions in git
